@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hachi Takoyaki | Japanese street food truck and catering in Edmonton</title>
+  <meta name="description" content="Takoyaki turned by hand on cast iron, Halal quesabirria tacos and cloud drinks from Chef Lineth's Edmonton food truck. Build a box, find the truck or book catering.">
+  <meta name="theme-color" content="#dce6ec">
+  <link rel="canonical" href="https://hachitakoyaki.ca">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hachi Takoyaki, Edmonton">
+  <meta property="og:description" content="Hot takoyaki for a cold city. Food truck and catering since 2021.">
+  <meta property="og:image" content="https://ifun-beep.github.io/hachi-takoyaki-v2/assets/images/photos-v3/takoyaki-3.jpg">
+  <meta property="og:url" content="https://ifun-beep.github.io/hachi-takoyaki-v2/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Hachi Takoyaki",
+    "slogan": "Edmonton's favorite since 2021",
+    "url": "https://hachitakoyaki.ca",
+    "image": "https://ifun-beep.github.io/hachi-takoyaki-v2/assets/images/photos-v3/takoyaki-3.jpg",
+    "logo": "https://ifun-beep.github.io/hachi-takoyaki-v2/assets/images/brand/hachi-logo-transparent.png",
+    "telephone": "+1-587-990-1391",
+    "email": "talkabouttakoyaki.ltd@gmail.com",
+    "foundingDate": "2021",
+    "founder": { "@type": "Person", "name": "Chef Lineth" },
+    "servesCuisine": ["Japanese", "Takoyaki", "Street food"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA" },
+    "areaServed": ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Leduc"],
+    "sameAs": [
+      "https://www.instagram.com/hachitakoyaki_yeg/",
+      "https://www.facebook.com/talk.about.takoyaki/",
+      "https://www.tiktok.com/@hachitakoyaki_yeg",
+      "https://www.ubereats.com/ca/store/hachi-takoyaki/hEP6Y_AJWXylIkCkH1Eb7w",
+      "https://streetfoodapp.com/edmonton/hachi-takoyaki"
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="bar-logo" href="#top" aria-label="Hachi Takoyaki, back to top">
+    <img src="./assets/images/brand/hachi-logo-transparent.png" width="512" height="533" alt="">
+    <span>Hachi Takoyaki</span>
+  </a>
+  <nav class="bar-nav" id="nav" aria-label="Main">
+    <a href="#builder">Build a box</a>
+    <a href="#menu">Menu</a>
+    <a href="#craft">How it's made</a>
+    <a href="#truck">Find the truck</a>
+    <a href="#catering">Catering</a>
+  </nav>
+  <button class="btn btn-main btn-sm" id="bag-open" type="button" aria-haspopup="dialog">
+    Order <span class="badge" id="bag-badge" hidden>0</span>
+  </button>
+  <button class="bar-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-label="Hachi Takoyaki">
+    <div class="pane" id="pane">
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcset="./assets/images/photos-v3/craft-3-flip.jpg">
+        <img class="pane-photo" src="./assets/images/photos-v3/takoyaki-3.jpg" alt="Golden takoyaki, steaming hot" width="1080" height="1080" fetchpriority="high">
+      </picture>
+      <canvas id="fog" aria-hidden="true"></canvas>
+    </div>
+    <div class="sill dark">
+      <h1>Hot takoyaki for a&nbsp;cold&nbsp;city.</h1>
+      <div class="sill-side">
+        <p>Crisp outside, molten inside, turned by hand on cast iron. Chef Lineth has been feeding Edmonton from the truck since 2021.</p>
+        <div class="row">
+          <a class="btn btn-main" href="#builder">Build your box</a>
+          <a class="btn btn-line" href="#truck">Find the truck</a>
+        </div>
+        <p class="sill-note"><b>5.0 ★</b> rated in Edmonton. <span>And yes, you can wipe the window.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="builder dark" id="builder" aria-labelledby="builder-h">
+    <div class="builder-head wrap">
+      <h2 id="builder-h">Build your box</h2>
+      <p>Pick a filling, a mayo and what goes on top. The boat fills up as you go.</p>
+    </div>
+    <div class="builder-grid">
+      <div class="stage" id="stage">
+        <canvas id="stage-canvas" role="img" tabindex="0" aria-label="3D preview of your takoyaki box" aria-keyshortcuts="ArrowLeft ArrowRight Home"></canvas>
+        <div class="stage-foot">
+          <p class="stage-hint" id="stage-hint">Drag to spin · Tap a piece to flip</p>
+          <p id="inside-note" aria-live="polite"></p>
+          <button class="btn btn-line btn-sm" id="cutaway" type="button" aria-pressed="false">Look inside</button>
+        </div>
+      </div>
+      <form class="panel" id="panel" autocomplete="off"></form>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <svg class="drift" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C130 30 240 22 390 38s240 34 400 14S1060 4 1200 14s180 34 240 40v36Z"/></svg>
+    <div class="wrap">
+      <div class="menu-head">
+        <h2 id="menu-h">What comes off the truck</h2>
+        <div>
+          <div class="filters" id="filters" role="group" aria-label="Filter dishes"></div>
+          <p class="count" id="dish-count" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="dishes" id="dishes"></div>
+      <p class="fine" id="diet-note"></p>
+    </div>
+  </section>
+
+  <section class="vault" id="vault" aria-labelledby="vault-h">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="vault-h">The catering vault</h2>
+        <p>These six turn up at select pop-ups. Book catering and they're guaranteed. Add what you like and it lands on your quote.</p>
+      </div>
+      <div class="vault-grid" id="vault-grid"></div>
+    </div>
+  </section>
+
+  <section class="craft dark" id="craft" aria-labelledby="craft-h">
+    <div class="craft-stick">
+      <div class="craft-photo" id="craft-photo"></div>
+      <div class="craft-text">
+        <h2 id="craft-h">Four steps, one hot pan</h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="truck dark" id="truck" aria-labelledby="truck-h">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="truck-top">
+        <div>
+          <h2 id="truck-h">Find the truck</h2>
+          <p class="lede">Stops change week to week, so we post them live instead of guessing here. We roll through Edmonton, St. Albert, Sherwood Park, Spruce Grove and Leduc.</p>
+        </div>
+        <div id="schedule"></div>
+      </div>
+
+      <div class="popups" id="popups">
+        <h3>Where we've been lately</h3>
+        <div class="popup-row" id="popup-row"></div>
+      </div>
+
+      <div class="reviews" id="reviews">
+        <h3 class="vh">What customers say</h3>
+        <div id="review-row" class="review-row"></div>
+        <p class="press">Find us in Daily Hive Edmonton, Edify Magazine and Street Food App YEG. City of Edmonton approved vendor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catering" id="catering" aria-labelledby="cat-h">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="cat-h">Feeding a crowd? Plan on five each.</h2>
+        <p>Slide to your guest count for a starting point, then send it over. Hachi confirms the menu, date and price with you directly.</p>
+      </div>
+      <div class="cat-grid">
+        <form class="est" id="estimator" autocomplete="off"></form>
+        <form class="quote" id="quote-form" novalidate data-todo="connect: VITE_CATERING_ENDPOINT"></form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot dark" id="footer">
+  <div class="wrap">
+    <p class="foot-lead">Hungry now? Text the truck.</p>
+    <a class="foot-phone" href="sms:+15879901391">587-990-1391</a>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="./assets/images/brand/hachi-logo-transparent.png" alt="Hachi Takoyaki logo" width="512" height="533" loading="lazy">
+        <p>Edmonton's favorite since 2021. Founded and run by Chef Lineth.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">Instagram <span>@hachitakoyaki_yeg</span></a></li>
+        <li><a href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener">Facebook <span>Hachi Takoyaki</span></a></li>
+        <li><a href="https://www.tiktok.com/@hachitakoyaki_yeg" target="_blank" rel="noopener">TikTok <span>@hachitakoyaki_yeg</span></a></li>
+        <li><a href="tel:+15879901391">Call <span>587-990-1391</span></a></li>
+        <li><a href="mailto:talkabouttakoyaki.ltd@gmail.com">Email <span>talkabouttakoyaki.ltd@gmail.com</span></a></li>
+        <li><a href="https://hachitakoyaki.ca" target="_blank" rel="noopener">Website <span>hachitakoyaki.ca</span></a></li>
+      </ul>
+      <div class="foot-more">
+        <a href="https://www.ubereats.com/ca/store/hachi-takoyaki/hEP6Y_AJWXylIkCkH1Eb7w" target="_blank" rel="noopener">Order on Uber Eats</a>
+        <a href="https://streetfoodapp.com/edmonton/hachi-takoyaki" target="_blank" rel="noopener">Track us on Street Food App</a>
+        <a class="qr" href="./assets/images/brand/qr-truck-build.svg" download="hachi-truck-builder-qr.svg">
+          <img src="./assets/images/brand/qr-truck-build.svg" alt="QR code for the box builder" width="120" height="120" loading="lazy">
+          <span>Save the box builder QR</span>
+        </a>
+      </div>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> Hachi Takoyaki. Serving Edmonton, St. Albert, Sherwood Park, Spruce Grove and Leduc, Alberta.</p>
+  </div>
+</footer>
+
+<button class="pill" id="bag-pill" type="button" hidden>View bag <span id="pill-count">0</span></button>
+<dialog class="bag" id="bag" aria-labelledby="bag-h"></dialog>
+<div class="toast" id="toast" role="status" popover="manual"></div>
+<noscript><p class="nojs">The box builder needs JavaScript. To order, text 587-990-1391 or message @hachitakoyaki_yeg.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
