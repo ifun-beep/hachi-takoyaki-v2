@@ -53,7 +53,7 @@ function snow() {
   }).observe(section);
   function draw(dt, t) {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#EAF2F7';
+    ctx.fillStyle = '#FFF4D2';
     for (const f of flakes) {
       f.y += dt * (14 + f.r * 16);
       f.x += dt * (Math.sin(t * 0.5 + f.p) * 9 - 6);

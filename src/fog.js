@@ -46,7 +46,7 @@ void main(){
 
   vec3 soft=texture2D(uBlur,cover(v)).rgb;
   float mist=fbm(v*vec2(3.4,2.)+vec2(uTime*.018,-uTime*.03));
-  vec3 frost=vec3(.80,.87,.905);
+  vec3 frost=vec3(.94,.88,.76);
   vec3 fog=mix(soft*1.12,frost,clamp(.6+.24*v.y+.3*(mist-.5),0.,.93));
   vec3 b1=bead(px,24.,.5), b2=bead(px+90.,11.,.35);
   vec3 b=b1.z>b2.z?b1:b2;

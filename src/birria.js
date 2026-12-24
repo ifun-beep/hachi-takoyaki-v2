@@ -44,6 +44,11 @@ void main(){
     off = vec2(wave(q+vec2(3.,0.))-w, wave(q+vec2(0.,2.))-w)*soup;
   }
   vec3 col = texture2D(uPlate,(q+off*vec2(26.,15.))/1080.).rgb;
+  // Harmonize cool dark-blue plate background into warm cast-iron charcoal (#1E1718)
+  float coolBg = clamp((col.b - max(col.r, col.g * 0.94)) * 7.5, 0., 1.) * (1. - soup);
+  float bgLum = dot(col, vec3(.3, .59, .11));
+  vec3 ironTone = vec3(30./255., 23./255., 24./255.) * mix(.92, 1.35, clamp(bgLum * 4.5, 0., 1.));
+  col = mix(col, ironTone, coolBg);
   col *= 1.+clamp(off.y*1.1-off.x*.5,-.3,.5);
   col += vec3(1.,.62,.3)*pow(clamp(off.y*1.5-off.x*.9,0.,1.),2.)*.75;
 

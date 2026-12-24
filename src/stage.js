@@ -309,7 +309,7 @@ export function createStage(canvas, { reduced = false, state, onInteract = () =>
   Object.assign(key.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 34 });
   key.shadow.radius = 5;
   key.shadow.normalBias = 0.03;
-  const rim = new THREE.DirectionalLight('#8FBCFF', 2.2);
+  const rim = new THREE.DirectionalLight('#FFE0A8', 2.0);
   rim.position.set(7, 5, -9);
   scene.add(key, rim);
 
@@ -505,7 +505,7 @@ export function createStage(canvas, { reduced = false, state, onInteract = () =>
       });
       const shell = new THREE.Mesh(new THREE.CylinderGeometry(radius(3.3), radius(0), 3.3, 40, 1, true), glass);
       shell.position.y = 1.65;
-      const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.4, 12), mat('#1B2A3B', 0.4));
+      const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.4, 12), mat('#1E1718', 0.4));
       straw.position.set(0.2, 3.5, 0);
       straw.rotation.z = -0.16;
       g.add(shell, straw);
