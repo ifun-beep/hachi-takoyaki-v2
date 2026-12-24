@@ -11,8 +11,12 @@ Hot food in a cold city. The hero is the truck's fogged-up window with HACHI fin
 | `src/data.js` | All menu, builder, schedule, pop-up and review content |
 | `src/store.js` | Order bag (`hachi_bag_v1`) and catering quote (`hachi_quote_v1`) |
 | `src/fog.js` | Hero window (WebGL). Falls back to the plain photo |
+| `src/birria.js` | Birria feature: dip and stir (WebGL), bag and quote buttons. Falls back to the still photo |
 | `src/stage.js` | 3D box (Three.js, loaded near the builder). Falls back to a photo |
 | `src/builder.js`, `menu.js`, `sections.js`, `catering.js`, `bag.js` | Section logic |
+
+## Birria images
+`birria-plate.webp` and `birria-taco.webp` in `public/assets/images/photos-v3/` are both cut from `birria-2.jpg`: background and hand with taco, relit to night blue, logo removed. Replace them as a pair, at 1080 square. The bowl position is set at the top of `src/birria.js`.
 
 ## To do
 - `data-todo="photo: house-tiramisu"`: replace the drawn card when a photo exists (`tiramisuArt` in `src/menu.js`).

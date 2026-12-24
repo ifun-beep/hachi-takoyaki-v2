@@ -107,12 +107,30 @@ label:has(input:focus-visible):is(.chip, .fill, .mayo, .size) { outline: 3px sol
 @media (min-aspect-ratio: 1/1) { .pane-photo { object-position: 50% 84%; } }
 #fog { opacity: 0; transition: opacity .5s; }
 #fog.is-on { opacity: 1; }
-.sill { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 90px); align-items: center; padding: clamp(24px, 3.4vh, 40px) var(--gut); background: linear-gradient(#33475a, #1a2939 26%, var(--night)); }
+.sill { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 90px); align-items: center; padding: clamp(24px, 3.4vh, 40px) var(--gut); background: linear-gradient(#33475a, #1a2939 26%, var(--night)); }
 .sill::before { content: ''; position: absolute; inset: 0 0 auto; height: 7px; background: linear-gradient(#9fb3c1, #5c7283); }
-h1 { font-size: clamp(2.6rem, 5.4vw, 5.4rem); letter-spacing: -.025em; line-height: .98; }
+h1 { font-size: clamp(2.6rem, 4.5vw, 5rem); letter-spacing: -.025em; line-height: .98; }
 .sill-side { display: grid; gap: 16px; max-width: 34rem; }
 .sill-note { font-size: 1rem; color: var(--soft); }
 .sill-note b { color: var(--glow); }
+.sill-note a { color: var(--snow); font-weight: 700; text-underline-offset: 3px; }
+
+/* birria: the photo is relit to the page's night blue, so it needs no frame */
+.birria { --h: clamp(600px, calc(100svh - var(--bar)), 980px); position: relative; min-height: var(--h); display: flex; align-items: center; overflow: hidden; background: var(--night); }
+.birria-scene { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.birria-scene:active { cursor: grabbing; }
+.birria-shot { --w: max(calc(var(--h) * 1.27), 72vw); position: absolute; right: -1.5vw; top: calc(var(--w) * -.14); width: var(--w); aspect-ratio: 1; -webkit-mask: linear-gradient(90deg, transparent 4%, #0001 10%, #0008 21%, #000d 30%, #000 38%), linear-gradient(transparent 14%, #000 25%, #000 76%, #0008 85%, #0001 91%, transparent 94%); mask: linear-gradient(90deg, transparent 4%, #0001 10%, #0008 21%, #000d 30%, #000 38%), linear-gradient(transparent 14%, #000 25%, #000 76%, #0008 85%, #0001 91%, transparent 94%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.birria-shot > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#birria-canvas { opacity: 0; }
+#birria-canvas.is-on { opacity: 1; }
+#dip { position: absolute; right: var(--gut); bottom: 28px; background: rgb(15 26 40 / .7); }
+#dip:hover { background: var(--snow); }
+.birria-text { position: relative; display: grid; gap: 20px; width: min(33rem, 38vw); margin-left: max(var(--gut), calc((100vw - 1600px) / 2 + var(--gut))); padding-block: 48px; }
+.birria h2 { font-size: clamp(3rem, 6.2vw, 6.4rem); letter-spacing: -.03em; line-height: .95; }
+.birria-name { font-weight: 700; color: var(--glow); }
+.birria-name span { white-space: nowrap; }
+.birria-text > p { max-width: 27rem; }
+.birria-text .row { margin-top: 8px; }
 
 /* builder */
 .builder { background: var(--night); padding-top: clamp(64px, 9vw, 130px); padding-bottom: clamp(90px, 11vw, 170px); }
@@ -180,7 +198,7 @@ h1 { font-size: clamp(2.6rem, 5.4vw, 5.4rem); letter-spacing: -.025em; line-heig
 .dish-mid { grid-column: span 5; }
 .dish-wide .ph, .dish-mid .ph { aspect-ratio: auto; height: clamp(320px, 38vw, 600px); }
 .dish-wide h3, .dish-mid h3 { font-size: clamp(1.7rem, 2.5vw, 2.4rem); }
-.dish-full { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; align-items: stretch; background: var(--ink); color: var(--snow); border-radius: var(--r); overflow: hidden; }
+.dish-full { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; background: var(--ink); color: var(--snow); border-radius: var(--r); overflow: hidden; }
 .dish-full .ph { aspect-ratio: auto; height: clamp(380px, 42vw, 640px); border-radius: 0; }
 .dish-full .dish-text { align-content: center; padding: clamp(24px, 4vw, 72px); }
 .dish-full h3 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
@@ -341,7 +359,7 @@ h1 { font-size: clamp(2.6rem, 5.4vw, 5.4rem); letter-spacing: -.025em; line-heig
 .bag footer .send .btn { min-height: 46px; padding-inline: 10px; font-size: 1rem; }
 .bag footer p { font-size: .98rem; line-height: 1.4; color: var(--slate); }
 .toast { position: fixed; inset: calc(var(--bar) + 12px) auto auto 50%; pointer-events: none; translate: -50% 0; margin: 0; z-index: 70; width: max-content; max-width: calc(100vw - 32px); padding: 14px 22px; border: 0; border-radius: var(--r); background: var(--glow); color: var(--ink); font-weight: 700; box-shadow: 0 8px 28px rgb(15 26 40 / .4); }
-html:has(dialog[open]) .toast { top: 12px; }
+html:has(dialog[open]) .toast { inset: auto auto 20px 50%; }
 .toast:not([popover]):not(.is-on) { display: none; }
 .toast:popover-open { animation: rise .25s ease-out; }
 @keyframes rise { from { transform: translateY(-14px); opacity: 0; } }
@@ -355,6 +373,12 @@ html:has(dialog[open]) .toast { top: 12px; }
 }
 @media (max-width: 960px) {
   .sill { grid-template-columns: 1fr; gap: 18px; }
+  .birria { display: block; min-height: 0; }
+  .birria-scene { position: relative; inset: auto; height: 94vw; overflow: hidden; }
+  .birria-shot { --w: 116vw; right: -5vw; -webkit-mask: linear-gradient(transparent 14%, #000 22%, #000 80%, transparent 95%); mask: linear-gradient(transparent 14%, #000 22%, #000 80%, transparent 95%); }
+  #dip { bottom: 16px; }
+  .birria-text { width: auto; margin: 0; padding: 8px var(--gut) 0; }
+  .birria-text > p { max-width: 34rem; }
   .builder-grid { display: block; }
   .builder-head { padding-bottom: 12px; }
   .stage { height: 42svh; min-height: 260px; z-index: 4; box-shadow: 0 14px 22px -8px var(--night); }
@@ -384,16 +408,21 @@ html:has(dialog[open]) .toast { top: 12px; }
 /* phone */
 @media (max-width: 600px) {
   :root { --bar: 60px; }
-  .bar-logo img { height: 44px; }
-  .bar-logo span { font-size: 1.05rem; }
-  .bar .btn { padding-inline: 14px; }
+  .bar { gap: 8px; }
+  .bar-logo { gap: 7px; min-width: 0; }
+  .bar-logo img { height: 38px; flex: none; }
+  .bar-logo span { font-size: .98rem; overflow: hidden; text-overflow: ellipsis; }
+  .bar .btn { padding-inline: 11px; gap: 6px; font-size: .92rem; flex: none; }
   .hero { min-height: 560px; }
   .sill { padding-block: 24px 20px; gap: 12px; }
-  h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
+  h1 { font-size: clamp(1.6rem, 8.4vw, 2.6rem); }
   .sill-side { gap: 14px; }
   .sill-side > p:first-child { line-height: 1.45; }
   .sill .btn { flex: 1; padding-inline: 10px; }
   .sill-note span { display: none; }
+  .birria h2 { font-size: 13.4vw; }
+  .birria-text { gap: 14px; }
+  .birria-text .btn { flex: 1 1 auto; padding-inline: 14px; }
   .stage { height: 36svh; min-height: 220px; }
   .stage-foot p { font-size: 1rem; line-height: 1.3; }
   .mayo i { width: 40px; height: 40px; }

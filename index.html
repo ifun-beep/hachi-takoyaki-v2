@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hachi Takoyaki | Japanese street food truck and catering in Edmonton</title>
+  <title>Hachi Takoyaki | Takoyaki and Halal birria tacos, Edmonton food truck and catering</title>
   <meta name="description" content="Takoyaki turned by hand on cast iron, Halal quesabirria tacos and cloud drinks from Chef Lineth's Edmonton food truck. Build a box, find the truck or book catering.">
   <meta name="theme-color" content="#dce6ec">
   <link rel="canonical" href="https://hachitakoyaki.ca">
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hachi Takoyaki, Edmonton">
-  <meta property="og:description" content="Hot takoyaki for a cold city. Food truck and catering since 2021.">
+  <meta property="og:description" content="Hot takoyaki and Halal quesabirria tacos for a cold city. Food truck and catering since 2021.">
   <meta property="og:image" content="https://ifun-beep.github.io/hachi-takoyaki-v2/assets/images/photos-v3/takoyaki-3.jpg">
   <meta property="og:url" content="https://ifun-beep.github.io/hachi-takoyaki-v2/">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@
     "email": "talkabouttakoyaki.ltd@gmail.com",
     "foundingDate": "2021",
     "founder": { "@type": "Person", "name": "Chef Lineth" },
-    "servesCuisine": ["Japanese", "Takoyaki", "Street food"],
+    "servesCuisine": ["Japanese", "Takoyaki", "Quesabirria tacos", "Street food"],
     "address": { "@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA" },
     "areaServed": ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Leduc"],
     "sameAs": [
@@ -53,6 +53,7 @@
     <span>Hachi Takoyaki</span>
   </a>
   <nav class="bar-nav" id="nav" aria-label="Main">
+    <a href="#birria">Birria</a>
     <a href="#builder">Build a box</a>
     <a href="#menu">Menu</a>
     <a href="#craft">How it's made</a>
@@ -76,14 +77,34 @@
       <canvas id="fog" aria-hidden="true"></canvas>
     </div>
     <div class="sill dark">
-      <h1>Hot takoyaki for a&nbsp;cold&nbsp;city.</h1>
+      <h1>Hot takoyaki &amp;&nbsp;birria <br>for a&nbsp;cold&nbsp;city.</h1>
       <div class="sill-side">
-        <p>Crisp outside, molten inside, turned by hand on cast iron. Chef Lineth has been feeding Edmonton from the truck since 2021.</p>
+        <p>Takoyaki turned by hand on cast iron. Halal quesabirria tacos with consommé for dipping. Chef Lineth has been feeding Edmonton from the truck since 2021.</p>
         <div class="row">
           <a class="btn btn-main" href="#builder">Build your box</a>
-          <a class="btn btn-line" href="#truck">Find the truck</a>
+          <a class="btn btn-line" href="#birria">Dip the birria</a>
         </div>
-        <p class="sill-note"><b>5.0 ★</b> rated in Edmonton. <span>And yes, you can wipe the window.</span></p>
+        <p class="sill-note"><b>5.0 ★</b> rated in Edmonton. <a href="#truck">Find the truck</a> <span>And yes, you can wipe the window.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="birria dark" id="birria" aria-labelledby="birria-h">
+    <div class="birria-scene" id="birria-scene">
+      <div class="birria-shot">
+        <img id="birria-plate" src="./assets/images/photos-v3/birria-plate.webp" alt="A crispy quesabirria taco held over a bowl of steaming consommé, with more tacos and lime behind it" width="1080" height="1080" loading="lazy">
+        <img id="birria-taco" src="./assets/images/photos-v3/birria-taco.webp" alt="" width="1080" height="1080" loading="lazy">
+        <canvas id="birria-canvas" aria-hidden="true"></canvas>
+      </div>
+      <button class="btn btn-line btn-sm" id="dip" type="button">Dip the taco</button>
+    </div>
+    <div class="birria-text">
+      <h2 id="birria-h">Then there’s the&nbsp;birria.</h2>
+      <p class="birria-name">Hachi Quesabirria Tacos. <span>Halal and gluten-free.</span></p>
+      <p>Beef braised slowly until it pulls into strands, folded with cheese and griddled until the edges melt into a crisp golden crust. Dip it in the hot, rich consommé. Squeeze the lime. Repeat.</p>
+      <div class="row">
+        <button class="btn btn-main" id="birria-bag" type="button" aria-label="Add Hachi Quesabirria Tacos to bag">Add to bag</button>
+        <button class="btn btn-line" id="birria-quote" type="button">Add to catering quote</button>
       </div>
     </div>
   </section>
@@ -91,7 +112,7 @@
   <section class="builder dark" id="builder" aria-labelledby="builder-h">
     <div class="builder-head wrap">
       <h2 id="builder-h">Build your box</h2>
-      <p>Pick a filling, a mayo and what goes on top. The boat fills up as you go.</p>
+      <p>Now the takoyaki. Pick a filling, a mayo and what goes on top. The boat fills up as you go.</p>
     </div>
     <div class="builder-grid">
       <div class="stage" id="stage">

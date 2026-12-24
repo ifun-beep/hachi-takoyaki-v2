@@ -1,11 +1,13 @@
 import { $, scrollToEl } from './ui.js';
 import { initFog } from './fog.js';
+import { initBirria } from './birria.js';
 import { initBuilder } from './builder.js';
 import { initMenu } from './menu.js';
 import { initCraft, initTruck } from './sections.js';
 import { initCatering } from './catering.js';
 import { initBag } from './bag.js';
 
+initBirria();
 initBuilder();
 initMenu();
 const updateCraft = initCraft();

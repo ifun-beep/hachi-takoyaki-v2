@@ -119,5 +119,5 @@ export function initBag() {
     entries.forEach((e) => (e.isIntersecting ? busy.add(e.target) : busy.delete(e.target)));
     $('#bag-pill').classList.toggle('is-away', busy.size > 0);
   });
-  [$('.hero'), $('.builder-grid'), $('#catering'), $('#footer')].forEach((el) => io.observe(el));
+  [$('.hero'), $('.birria-text'), $('.builder-grid'), $('#catering'), $('#footer')].forEach((el) => io.observe(el));
 }
